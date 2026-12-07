@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre Launch Pages — Folder Checklist</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Integrated Custom Styles -->
+  <style>
+    /* Smooth custom checkbox styling and micro-interactions */
+    .folder-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .folder-card:hover {
+      transform: translateY(-1px);
+    }
+    .folder-card:active {
+      transform: translateY(0px) scale(0.995);
+    }
+
+    /* Custom Checkbox Appearance */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 0.45rem;
+      border: 2px solid #cbd5e1;
+      background-color: transparent;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease-in-out;
+      flex-shrink: 0;
+    }
+    .dark .custom-checkbox {
+      border-color: #475569;
+    }
+    .custom-checkbox::before {
+      content: "";
+      width: 0.75rem;
+      height: 0.75rem;
+      transform: scale(0);
+      transition: 0.15s transform ease-in-out;
+      box-shadow: inset 1em 1em #ffffff;
+      transform-origin: center;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .custom-checkbox:checked {
+      background-color: #2563eb;
+      border-color: #2563eb;
+    }
+    .dark .custom-checkbox:checked {
+      background-color: #3b82f6;
+      border-color: #3b82f6;
+    }
+    .custom-checkbox:checked::before {
+      transform: scale(1);
+    }
+    .custom-checkbox:focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    /* Toast Notification Animation */
+    @keyframes slideUpFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-blue-500 selection:text-white transition-colors duration-200">
+
+  <!-- Main Container -->
+  <div class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+
+    <!-- Header Card -->
+    <header class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <!-- Breadcrumb Path -->
+          <div class="inline-flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg mb-3">
+            <svg class="w-3.5 h-3.5 text-blue-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+            </svg>
+            <span>This PC</span>
+            <span class="opacity-50">&rsaquo;</span>
+            <span>All Essential Parts (E:)</span>
+            <span class="opacity-50">&rsaquo;</span>
+            <span>Arithmo Edge</span>
+            <span class="opacity-50">&rsaquo;</span>
+            <span class="text-slate-800 dark:text-slate-200 font-semibold">Pre Launch Pages</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Pre Launch Pages Checklist
+          </h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Track your progress &amp; draft notes across all 11 project directories.
+          </p>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle color theme"
+          class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition-colors cursor-pointer"
+        >
+          <!-- Sun Icon (Shown in Dark Mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (Shown in Light Mode) -->
+          <svg id="moonIcon" class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+
+      <!-- Progress Bar & Counter Section -->
+      <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex items-center justify-between text-sm mb-2">
+          <span class="font-medium text-slate-700 dark:text-slate-300">
+            Completion Progress
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="progressCounter" class="font-semibold text-slate-900 dark:text-white">
+              0 of 11 completed
+            </span>
+            <span id="progressPercent" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+              0%
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div
+            id="progressBarFill"
+            class="h-full bg-gradient-to-r from-blue-600 to-indigo-500 rounded-full transition-all duration-300 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- LocalStorage Draft Status & Controls -->
+      <div class="mt-5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs">
+          <span id="draftPulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <div>
+            <span id="draftStatusLabel" class="font-semibold text-slate-800 dark:text-slate-200">Draft saved locally</span>
+            <span id="draftTimestamp" class="block sm:inline sm:ml-1.5 text-slate-500 dark:text-slate-400">Not saved yet</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="saveDraftBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+            </svg>
+            Save Draft
+          </button>
+          <button
+            id="clearDraftBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Clear Draft
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Action Toolbar -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <!-- Selection Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="checkAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            Check All
+          </button>
+          <button
+            id="uncheckAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Uncheck All
+          </button>
+        </div>
+
+        <!-- Clipboard Copy Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="copyCheckedBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            Copy Checked
+          </button>
+          <button
+            id="copyUncheckedBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Copy Unchecked
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search / Filter Bar -->
+    <div class="mb-4 relative">
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Filter folders by name..."
+        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-all"
+      />
+    </div>
+
+    <!-- Checklist Items Container -->
+    <main>
+      <ul id="folderList" class="space-y-2.5" role="list">
+        <!-- Populated dynamically via JavaScript -->
+      </ul>
+
+      <!-- Empty Search State -->
+      <div id="emptySearchState" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+        <p class="text-sm text-slate-500 dark:text-slate-400">No folders match your search filter.</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-slate-400 dark:text-slate-500">
+      All checkboxes, draft notes, filter text, and theme settings are saved automatically in <code class="font-mono text-slate-500 dark:text-slate-400">localStorage</code>.
+    </footer>
+  </div>
+
+  <!-- Non-blocking Toast Message Box -->
+  <div
+    id="toastMessage"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shadow-lg flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">Copied to clipboard!</span>
+  </div>
+
+  <!-- Integrated Application Logic -->
+  <script>
+    (function () {
+      /**
+       * Remaining 11 folders in exact order after eliminating:
+       * GitHub, BluePrint, technology, and JSON-Converter
+       */
+      const FOLDERS = [
+        { id: 'folder-1', name: 'Arithmo-AI', modified: '12/7/2026 5:34 PM' },
+        { id: 'folder-2', name: 'Arithmo-Edge', modified: '12/7/2026 5:34 PM' },
+        { id: 'folder-3', name: 'Arithmo-Gallery', modified: '12/7/2026 5:35 PM' },
+        { id: 'folder-4', name: 'Arithmo-Version', modified: '12/7/2026 5:36 PM' },
+        { id: 'folder-5', name: 'Artifact', modified: '12/7/2026 5:37 PM' },
+        { id: 'folder-7', name: 'Contest-Portal', modified: '12/7/2026 6:09 PM' },
+        { id: 'folder-8', name: 'Contributors', modified: '12/7/2026 5:38 PM' },
+        { id: 'folder-9', name: 'Executive-Summary', modified: '12/7/2026 5:38 PM' },
+        { id: 'folder-11', name: 'Introductory-Landing-Page', modified: '12/7/2026 5:39 PM' },
+        { id: 'folder-13', name: 'Rating-Telemetry', modified: '12/7/2026 5:39 PM' },
+        { id: 'folder-15', name: 'Version-1.0-Teaser', modified: '12/7/2026 5:40 PM' },
+      ];
+
+      const STORAGE_KEY = 'pre_launch_pages_draft_v2';
+      const LEGACY_STORAGE_KEY = 'pre_launch_pages_checklist_v1';
+      const THEME_KEY = 'pre_launch_pages_theme_v1';
+
+      // Application State loaded from localStorage draft
+      let draftData = loadDraftData();
+      let checkedState = draftData.checked || {};
+      let notesState = draftData.notes || {};
+      let filterQuery = draftData.filterQuery || '';
+      let lastSavedAt = draftData.lastSavedAt || null;
+      let toastTimeout = null;
+      let confirmClearPending = false;
+      let confirmClearTimer = null;
+
+      // DOM Elements
+      const folderListEl = document.getElementById('folderList');
+      const emptySearchStateEl = document.getElementById('emptySearchState');
+      const progressCounterEl = document.getElementById('progressCounter');
+      const progressPercentEl = document.getElementById('progressPercent');
+      const progressBarFillEl = document.getElementById('progressBarFill');
+      const draftStatusLabelEl = document.getElementById('draftStatusLabel');
+      const draftTimestampEl = document.getElementById('draftTimestamp');
+      const draftPulseDotEl = document.getElementById('draftPulseDot');
+      const saveDraftBtn = document.getElementById('saveDraftBtn');
+      const clearDraftBtn = document.getElementById('clearDraftBtn');
+      const searchInputEl = document.getElementById('searchInput');
+      const checkAllBtn = document.getElementById('checkAllBtn');
+      const uncheckAllBtn = document.getElementById('uncheckAllBtn');
+      const copyCheckedBtn = document.getElementById('copyCheckedBtn');
+      const copyUncheckedBtn = document.getElementById('copyUncheckedBtn');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const toastMessageEl = document.getElementById('toastMessage');
+      const toastTextEl = document.getElementById('toastText');
+
+      /**
+       * Load saved draft state safely from localStorage (migrating v1 if present)
+       */
+      function loadDraftData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed === 'object' && parsed !== null) {
+              return {
+                checked: parsed.checked || {},
+                notes: parsed.notes || {},
+                filterQuery: typeof parsed.filterQuery === 'string' ? parsed.filterQuery : '',
+                lastSavedAt: parsed.lastSavedAt || null,
+              };
+            }
+          }
+          // Migrate legacy v1 checkbox state if available
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw);
+            return {
+              checked: typeof legacyParsed === 'object' && legacyParsed !== null ? legacyParsed : {},
+              notes: {},
+              filterQuery: '',
+              lastSavedAt: new Date().toISOString(),
+            };
+          }
+        } catch (err) {
+          console.warn('Could not read draft from localStorage:', err);
+        }
+        return { checked: {}, notes: {}, filterQuery: '', lastSavedAt: null };
+      }
+
+      /**
+       * Persist full draft state (checkboxes, notes, filterQuery, timestamp) to localStorage
+       */
+      function saveDraftData(showFeedback = false) {
+        try {
+          lastSavedAt = new Date().toISOString();
+          const payload = {
+            checked: checkedState,
+            notes: notesState,
+            filterQuery: filterQuery,
+            lastSavedAt: lastSavedAt,
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          updateDraftIndicator();
+          if (showFeedback) {
+            showToast('Draft saved to localStorage');
+          }
+        } catch (err) {
+          console.warn('Could not save draft to localStorage:', err);
+          draftStatusLabelEl.textContent = 'Draft save failed';
+          draftPulseDotEl.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+        }
+      }
+
+      /**
+       * Update the visual "Draft saved locally" status and formatted timestamp
+       */
+      function updateDraftIndicator() {
+        if (!lastSavedAt) {
+          draftStatusLabelEl.textContent = 'Draft ready (auto-saves locally)';
+          draftTimestampEl.textContent = '• No changes saved yet';
+          draftPulseDotEl.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0';
+          return;
+        }
+        const dateObj = new Date(lastSavedAt);
+        const formattedTime = dateObj.toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+        draftStatusLabelEl.textContent = 'Draft saved locally';
+        draftTimestampEl.textContent = `• Last saved at ${formattedTime}`;
+        draftPulseDotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+      }
+
+      /**
+       * Initialize light/dark theme based on saved preference or system setting
+       */
+      function initTheme() {
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem(THEME_KEY);
+        } catch (_) {}
+
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+        applyTheme(isDark);
+      }
+
+      function applyTheme(isDark) {
+        const htmlEl = document.documentElement;
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+          themeLabel.textContent = 'Light';
+        } else {
+          htmlEl.classList.remove('dark');
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+          themeLabel.textContent = 'Dark';
+        }
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      /**
+       * Show non-blocking toast notification
+       */
+      function showToast(message) {
+        toastTextEl.textContent = message;
+        toastMessageEl.classList.remove('hidden', 'toast-enter');
+        // Force reflow to restart animation
+        void toastMessageEl.offsetWidth;
+        toastMessageEl.classList.add('toast-enter');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastMessageEl.classList.add('hidden');
+        }, 2500);
+      }
+
+      /**
+       * Copy text to clipboard using fallback-safe execCommand
+       */
+      function copyTextToClipboard(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          const ok = document.execCommand('copy');
+          if (ok) {
+            showToast(successMsg);
+          } else {
+            showToast('Unable to copy text.');
+          }
+        } catch (err) {
+          showToast('Clipboard copy failed.');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      /**
+       * Update progress bar and counters
+       */
+      function updateProgress() {
+        const total = FOLDERS.length;
+        const completed = FOLDERS.filter((f) => Boolean(checkedState[f.id])).length;
+        const percentage = Math.round((completed / total) * 100);
+
+        progressCounterEl.textContent = `${completed} of ${total} completed`;
+        progressPercentEl.textContent = `${percentage}%`;
+        progressBarFillEl.style.width = `${percentage}%`;
+      }
+
+      /**
+       * Render the folder checklist items with per-item draft notes
+       */
+      function renderFolders() {
+        const normalizedQuery = filterQuery.trim().toLowerCase();
+        const filteredFolders = FOLDERS.filter((folder) => {
+          const noteText = (notesState[folder.id] || '').toLowerCase();
+          return (
+            folder.name.toLowerCase().includes(normalizedQuery) ||
+            noteText.includes(normalizedQuery)
+          );
+        });
+
+        folderListEl.innerHTML = '';
+
+        if (filteredFolders.length === 0) {
+          emptySearchStateEl.classList.remove('hidden');
+          return;
+        } else {
+          emptySearchStateEl.classList.add('hidden');
+        }
+
+        filteredFolders.forEach((folder) => {
+          const isChecked = Boolean(checkedState[folder.id]);
+          const noteValue = notesState[folder.id] || '';
+          const originalIndex = FOLDERS.findIndex((f) => f.id === folder.id) + 1;
+
+          const li = document.createElement('li');
+          li.className = `folder-card group rounded-xl border transition-all ${
+            isChecked
+              ? 'bg-slate-100/70 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800/80'
+              : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700/70'
+          }`;
+
+          const cardInner = document.createElement('div');
+          cardInner.className = 'p-3.5 sm:p-4';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-3';
+
+          const label = document.createElement('label');
+          label.htmlFor = folder.id;
+          label.className = 'flex items-center gap-3.5 min-w-0 flex-1 cursor-pointer select-none';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.id = folder.id;
+          checkbox.checked = isChecked;
+          checkbox.className = 'custom-checkbox';
+          checkbox.addEventListener('change', () => {
+            checkedState[folder.id] = checkbox.checked;
+            saveDraftData(false);
+            updateProgress();
+            renderFolders();
+          });
+
+          // Classic Golden Folder SVG Icon matching Windows 11 Explorer
+          const folderIconWrapper = document.createElement('div');
+          folderIconWrapper.className = `shrink-0 transition-opacity ${isChecked ? 'opacity-50' : 'opacity-100'}`;
+          folderIconWrapper.innerHTML = `
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+              <path d="M2 6C2 4.89543 2.89543 4 4 4H9.17157C9.70201 4 10.2107 4.21071 10.5858 4.58579L12 6H20C21.1046 6 22 6.89543 22 8V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V6Z" fill="#FBBF24"/>
+              <path d="M2 9H22V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V9Z" fill="#F59E0B"/>
+            </svg>
+          `;
+
+          const textContainer = document.createElement('div');
+          textContainer.className = 'min-w-0';
+
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = folder.name;
+          titleSpan.className = `block text-sm sm:text-base font-medium truncate transition-all ${
+            isChecked
+              ? 'line-through text-slate-400 dark:text-slate-500'
+              : 'text-slate-800 dark:text-slate-100'
+          }`;
+
+          const subSpan = document.createElement('span');
+          subSpan.textContent = `Modified ${folder.modified}`;
+          subSpan.className = 'block text-xs text-slate-400 dark:text-slate-500 mt-0.5';
+
+          textContainer.appendChild(titleSpan);
+          textContainer.appendChild(subSpan);
+
+          label.appendChild(checkbox);
+          label.appendChild(folderIconWrapper);
+          label.appendChild(textContainer);
+
+          // Right side: Index badge & status pill
+          const rightGroup = document.createElement('div');
+          rightGroup.className = 'flex items-center gap-2 shrink-0';
+
+          const statusPill = document.createElement('span');
+          statusPill.textContent = isChecked ? 'Done' : `#${String(originalIndex).padStart(2, '0')}`;
+          statusPill.className = `text-xs font-medium px-2.5 py-1 rounded-lg transition-colors ${
+            isChecked
+              ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400'
+              : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+          }`;
+
+          rightGroup.appendChild(statusPill);
+
+          topRow.appendChild(label);
+          topRow.appendChild(rightGroup);
+
+          // Per-item Draft Note Input (auto-saved to localStorage)
+          const noteRow = document.createElement('div');
+          noteRow.className = 'mt-2.5 pl-9';
+
+          const noteInput = document.createElement('input');
+          noteInput.type = 'text';
+          noteInput.value = noteValue;
+          noteInput.placeholder = 'Add draft note or status for this folder...';
+          noteInput.ariaLabel = `Draft note for ${folder.name}`;
+          noteInput.className =
+            'w-full px-3 py-1.5 rounded-lg text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all';
+
+          noteInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val.trim() === '') {
+              delete notesState[folder.id];
+            } else {
+              notesState[folder.id] = val;
+            }
+            saveDraftData(false);
+          });
+
+          noteRow.appendChild(noteInput);
+
+          cardInner.appendChild(topRow);
+          cardInner.appendChild(noteRow);
+          li.appendChild(cardInner);
+          folderListEl.appendChild(li);
+        });
+      }
+
+      // Event Listeners for Draft Controls
+      saveDraftBtn.addEventListener('click', () => {
+        saveDraftData(true);
+      });
+
+      clearDraftBtn.addEventListener('click', () => {
+        if (!confirmClearPending) {
+          confirmClearPending = true;
+          clearDraftBtn.textContent = 'Confirm Clear?';
+          clearDraftTimer = setTimeout(() => {
+            confirmClearPending = false;
+            clearDraftBtn.innerHTML = `
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Clear Draft
+            `;
+          }, 3000);
+          return;
+        }
+
+        if (confirmClearTimer) clearTimeout(confirmClearTimer);
+        confirmClearPending = false;
+        clearDraftBtn.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          Clear Draft
+        `;
+
+        checkedState = {};
+        notesState = {};
+        filterQuery = '';
+        searchInputEl.value = '';
+        lastSavedAt = null;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        } catch (_) {}
+
+        updateDraftIndicator();
+        updateProgress();
+        renderFolders();
+        showToast('Saved draft cleared');
+      });
+
+      // Event Listeners for Quick Actions
+      checkAllBtn.addEventListener('click', () => {
+        FOLDERS.forEach((f) => {
+          checkedState[f.id] = true;
+        });
+        saveDraftData(false);
+        updateProgress();
+        renderFolders();
+        showToast('All 11 folders marked as completed');
+      });
+
+      uncheckAllBtn.addEventListener('click', () => {
+        checkedState = {};
+        saveDraftData(false);
+        updateProgress();
+        renderFolders();
+        showToast('All folders unchecked');
+      });
+
+      copyCheckedBtn.addEventListener('click', () => {
+        const checkedFolders = FOLDERS.filter((f) => Boolean(checkedState[f.id]));
+        if (checkedFolders.length === 0) {
+          showToast('No checked folders to copy');
+          return;
+        }
+        const formatted = checkedFolders
+          .map((f) => {
+            const note = notesState[f.id] ? ` — ${notesState[f.id]}` : '';
+            return `[x] ${f.name}${note}`;
+          })
+          .join('\n');
+        copyTextToClipboard(formatted, `Copied ${checkedFolders.length} checked folder(s)`);
+      });
+
+      copyUncheckedBtn.addEventListener('click', () => {
+        const uncheckedFolders = FOLDERS.filter((f) => !checkedState[f.id]);
+        if (uncheckedFolders.length === 0) {
+          showToast('All folders are already checked!');
+          return;
+        }
+        const formatted = uncheckedFolders
+          .map((f) => {
+            const note = notesState[f.id] ? ` — ${notesState[f.id]}` : '';
+            return `[ ] ${f.name}${note}`;
+          })
+          .join('\n');
+        copyTextToClipboard(formatted, `Copied ${uncheckedFolders.length} unchecked folder(s)`);
+      });
+
+      searchInputEl.addEventListener('input', (e) => {
+        filterQuery = e.target.value;
+        saveDraftData(false);
+        renderFolders();
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isCurrentlyDark = document.documentElement.classList.contains('dark');
+        applyTheme(!isCurrentlyDark);
+      });
+
+      // Boot Application
+      initTheme();
+      searchInputEl.value = filterQuery;
+      updateDraftIndicator();
+      updateProgress();
+      renderFolders();
+    })();
+  </script>
+</body>
+</html>
